@@ -8,11 +8,23 @@ import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 
 export default function OrderConfirmedPage() {
-     const navigate = useNavigate();
+  const navigate = useNavigate();
+
+  const handleViewOrderDetails = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigate("/myorderpage");
+  };
+
+  const handleContinueShopping = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <TopBar />
       <Navbar />
+
       <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="w-full max-w-[760px] text-center">
           {/* Success Icon */}
@@ -98,42 +110,44 @@ export default function OrderConfirmedPage() {
               <p className="text-lg font-semibold text-gray-900">$19,764</p>
             </div>
           </div>
+
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-10">
             <button
-             onClick={() => navigate("/myorderpage")}
+              onClick={handleViewOrderDetails}
               className="
-      w-full sm:w-auto
-      bg-black text-white
-      px-6 py-3
-      rounded-md
-      text-sm font-medium
-      flex items-center justify-center gap-2
-      hover:bg-gray-800
-      transition
-    "
+                w-full sm:w-auto
+                bg-black text-white
+                px-6 py-3
+                rounded-md
+                text-sm font-medium
+                flex items-center justify-center gap-2
+                hover:bg-gray-800
+                transition
+              "
             >
               View Order Details
               <span>→</span>
             </button>
 
             <button
-              onClick={() => navigate("/")}
+              onClick={handleContinueShopping}
               className="
-      w-full sm:w-auto
-      border border-gray-300
-      px-6 py-3
-      rounded-md
-      text-sm font-medium
-      hover:bg-gray-50
-      transition
-    "
+                w-full sm:w-auto
+                border border-gray-300
+                px-6 py-3
+                rounded-md
+                text-sm font-medium
+                hover:bg-gray-50
+                transition
+              "
             >
               Continue Shopping
             </button>
           </div>
         </div>
       </div>
+
       <Footer />
     </div>
   );

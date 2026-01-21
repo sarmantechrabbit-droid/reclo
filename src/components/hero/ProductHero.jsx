@@ -3,8 +3,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { products } from "../hero/LuxuryShop";
 import { useState, useEffect } from "react";
 
+// ScrollToTop function
+export const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 const ProductHero = () => {
-  const { id } = useParams(); // ✅ FIXED
+  const { id } = useParams(); 
   const navigate = useNavigate();
 
   const product = products.find((item) => item.id.toString() === id);
@@ -14,9 +19,7 @@ const ProductHero = () => {
   const [mainImage, setMainImage] = useState("");
 
   useEffect(() => {
-    if (product) {
-      setMainImage(product.image);
-    }
+    if (product) setMainImage(product.image);
   }, [product]);
 
   if (!product) {
@@ -78,9 +81,7 @@ const ProductHero = () => {
 
           <div>
             <p className="text-xs text-gray-500">{product.brand}</p>
-            <h1 className="text-xl lg:text-2xl font-semibold">
-              {product.name}
-            </h1>
+            <h1 className="text-xl lg:text-2xl font-semibold">{product.name}</h1>
           </div>
 
           <div className="flex items-center gap-2 lg:gap-3">
@@ -115,14 +116,18 @@ const ProductHero = () => {
             </div>
           </div>
 
+          {/* Add ScrollToTop on Add to Cart */}
           <button
-            onClick={() => navigate("/cart")}
+            onClick={() => {
+              scrollToTop();
+              navigate("/cart");
+            }}
             className="w-full rounded bg-black text-white py-3 text-sm"
           >
             Add to cart
           </button>
 
-          {/* ✅ SELLER CARD (PRESERVED) */}
+          {/* SELLER CARD */}
           <div className="flex items-center justify-between p-3 lg:p-4 border border-gray-200 rounded-lg">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
@@ -133,12 +138,10 @@ const ProductHero = () => {
                 <p className="text-xs text-gray-500">★ 4.8 (3,642 reviews)</p>
               </div>
             </div>
-            <button className="text-sm underline hover:no-underline">
-              Visit
-            </button>
+            <button className="text-sm underline hover:no-underline">Visit</button>
           </div>
 
-          {/* ✅ DESCRIPTION + ACCORDIONS (PRESERVED) */}
+          {/* DESCRIPTION + ACCORDIONS */}
           <div className="border-t border-gray-200 mt-4 lg:mt-6">
             <div className="py-3 lg:py-4 border-b border-gray-200">
               <h3 className="text-sm font-medium mb-2">Description</h3>

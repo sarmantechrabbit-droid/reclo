@@ -6,6 +6,12 @@ import TopBar from "../components/layout/TopBar";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
+
+// ScrollToTop function
+export const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 const cartItems = [
   {
     id: 1,
@@ -32,14 +38,15 @@ const cartItems = [
     brand: "DIOR",
     name: "Lady Dior Medium in Matte Cannage Leather",
     color: "Beige",
+    size: "S",
     price: 4176,
     qty: 2,
-    image:bag2,
+    image: bag2,
   },
 ];
 
 const Cart = () => {
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const subtotal = cartItems.reduce(
     (acc, item) => acc + item.price * item.qty,
@@ -48,8 +55,9 @@ const navigate = useNavigate();
 
   return (
     <div className="max-w-7xl mx-auto px-6">
-        <TopBar />
-        <Navbar />
+      <TopBar />
+      <Navbar />
+
       {/* Breadcrumb */}
       <p className="text-sm text-gray-500 border-t border-[#E5E5E5] mb-4">Home / My Cart</p>
 
@@ -59,69 +67,51 @@ const navigate = useNavigate();
         {/* LEFT – Cart Items */}
         <div className="lg:col-span-2 space-y-8">
           {cartItems.map((item) => (
-           <div
-  key={item.id}
-  className="flex gap-6 py-6 border-b border-[#E5E5E5] last:border-none"
->
-  {/* Product Image */}
-  <img
-    src={item.image}
-    alt={item.name}
-    className="w-[112px] h-[112px] object-cover bg-[#F3F3F3]"
-  />
+            <div
+              key={item.id}
+              className="flex gap-6 py-6 border-b border-[#E5E5E5] last:border-none"
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-[112px] h-[112px] object-cover bg-[#F3F3F3]"
+              />
+              <div className="flex-1 flex flex-col justify-between">
+                <div className="flex justify-between items-start">
+                  <div className="space-y-1">
+                    <p className="text-[14px] font-semibold tracking-wide text-[#0A0A0A]">
+                      {item.brand}
+                    </p>
+                    <p className="text-[14px] text-[#6B7280] max-w-[360px] leading-[20px]">
+                      {item.name}
+                    </p>
+                    <p className="text-[12px] text-[#9CA3AF]">
+                      {item.color}, {item.size}
+                    </p>
+                  </div>
+                  <button className="text-[#6B7280] hover:text-black">
+                    <X size={18} />
+                  </button>
+                </div>
 
-  {/* Right Content */}
-  <div className="flex-1 flex flex-col justify-between">
-    {/* Top Row */}
-    <div className="flex justify-between items-start">
-      <div className="space-y-1">
-        {/* Brand */}
-        <p className="text-[14px] font-semibold tracking-wide text-[#0A0A0A]">
-          {item.brand}
-        </p>
-
-        {/* Product Name */}
-        <p className="text-[14px] text-[#6B7280] max-w-[360px] leading-[20px]">
-          {item.name}
-        </p>
-
-        {/* Variant */}
-        <p className="text-[12px] text-[#9CA3AF]">
-          {item.color}, {item.size}
-        </p>
-      </div>
-
-      {/* Remove */}
-      <button className="text-[#6B7280] hover:text-black">
-        <X size={18} />
-      </button>
-    </div>
-
-    {/* Bottom Row */}
-    <div className="flex justify-between items-center">
-      {/* Price */}
-      <p className="text-[18px] font-semibold text-[#0A0A0A]">
-        ${item.price}
-      </p>
-
-      {/* Quantity Control */}
-      <div className="flex items-center gap-2">
-        <button className="w-8 h-8 border border-[#E5E5E5] flex items-center justify-center rounded">
-          <Minus size={14} />
-        </button>
-
-        <span className="w-6 text-center text-[14px]">
-          {item.qty}
-        </span>
-
-        <button className="w-8 h-8 bg-[#0A0A0A] text-white flex items-center justify-center rounded">
-          <Plus size={14} />
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
+                <div className="flex justify-between items-center">
+                  <p className="text-[18px] font-semibold text-[#0A0A0A]">
+                    ${item.price}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button className="w-8 h-8 border border-[#E5E5E5] flex items-center justify-center rounded">
+                      <Minus size={14} />
+                    </button>
+                    <span className="w-6 text-center text-[14px]">
+                      {item.qty}
+                    </span>
+                    <button className="w-8 h-8 bg-[#0A0A0A] text-white flex items-center justify-center rounded">
+                      <Plus size={14} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
 
@@ -150,9 +140,14 @@ const navigate = useNavigate();
             <span>${subtotal.toLocaleString()}</span>
           </div>
 
+          {/* ✅ ScrollToTop added on Proceed to Checkout */}
           <button
-            onClick={() => navigate("/checkout")}
-          className="w-full bg-black text-white py-3 text-sm">
+            onClick={() => {
+              scrollToTop();
+              navigate("/checkout");
+            }}
+            className="w-full bg-black text-white py-3 text-sm"
+          >
             Proceed to Checkout
           </button>
 

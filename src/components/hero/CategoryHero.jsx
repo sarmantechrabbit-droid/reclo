@@ -1,3 +1,6 @@
+
+
+
 const CategoryHero = () => {
   return (
    <section className="flex flex-col items-center text-center bg-[#FAFAFA] px-4 sm:px-6 pt-24 pb-16">

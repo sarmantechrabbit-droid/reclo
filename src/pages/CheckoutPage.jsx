@@ -9,7 +9,6 @@ import Footer from "../components/Footer";
 import ProcessingModal from "../components/hero/ProcessingModal";
 import PaymentFailedModal from "../components/hero/PaymentFailedModal";
 
-
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const [paymentStep, setPaymentStep] = useState(null);
@@ -25,7 +24,11 @@ export default function CheckoutPage() {
       [section]: !prev[section],
     }));
   };
+
   const handlePayAndPlaceOrder = () => {
+    // Scroll to top on click
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
     setPaymentStep("processing");
 
     setTimeout(() => {
@@ -37,6 +40,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen">
       <TopBar />
       <Navbar />
+
       {/* Breadcrumb */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -420,17 +424,17 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
+
       <Footer />
+
       {paymentStep === "processing" && <ProcessingModal />}
 
-{paymentStep === "failed" && (
-  <PaymentFailedModal
-    onRetry={() => handlePayAndPlaceOrder()}
-    onClose={() => setPaymentStep(null)}
-  />
-)}
+      {paymentStep === "failed" && (
+        <PaymentFailedModal
+          onRetry={() => handlePayAndPlaceOrder()}
+          onClose={() => setPaymentStep(null)}
+        />
+      )}
     </div>
   );
 }
-
-

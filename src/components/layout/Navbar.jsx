@@ -59,7 +59,7 @@ const Navbar = () => {
   </li>
 
   <li>
-    <Link to="/equipments" className="hover:opacity-70 transition">
+    <Link to="/kids" className="hover:opacity-70 transition">
       Equipments
     </Link>
   </li>

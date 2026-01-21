@@ -23,6 +23,7 @@ function App() {
       <Route path="/" element={<Home />} />
 
       {/* CATALOG PAGES */}
+      
       <Route path="/men" element={<Category type="men" />} />
       <Route path="/women" element={<Category type="women" />} />
       <Route path="/kids" element={<Category type="kids" />} />

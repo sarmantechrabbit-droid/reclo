@@ -7,17 +7,22 @@ import bag1 from "../../assets/images/products/bag1.png";
 import bag2 from "../../assets/images/products/bag2.png";
 import cap from "../../assets/images/products/cap.png";
 
- export const products = [
-    { id: 1, brand: "CHANEL", name: "The Classic Chanel Flap in Black Lambskin", price: 7125, salePrice: null, image: bag },
-    { id: 2, brand: "GUCCI", name: "Gucci Heritage Fedora in Wool Felt", price: 750, salePrice: null, image: bag1 },
-    { id: 3, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: bag2 },
-    { id: 4, brand: "DIOR", name: "Lady Dior Medium in Matte Cannage Leather", price: 4476, salePrice: 4028, image: cap },
-    { id: 5, brand: "CHANEL", name: "The Classic Chanel Flap in Black Lambskin", price: 7125, salePrice: 6403, image: bag },
-    { id: 6, brand: "GUCCI", name: "Gucci Heritage Fedora in Wool Felt", price: 750, salePrice: null, image: bag1 },
-    { id: 7, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: bag1 },
-    { id: 8, brand: "DIOR", name: "Lady Dior Medium in Matte Cannage Leather", price: 5310, salePrice: 4779, image: bag2 },
-    { id: 9, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: cap },
-  ];
+export const products = [
+  { id: 1, brand: "CHANEL", name: "The Classic Chanel Flap in Black Lambskin", price: 7125, salePrice: null, image: bag },
+  { id: 2, brand: "GUCCI", name: "Gucci Heritage Fedora in Wool Felt", price: 750, salePrice: null, image: bag1 },
+  { id: 3, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: bag2 },
+  { id: 4, brand: "DIOR", name: "Lady Dior Medium in Matte Cannage Leather", price: 4476, salePrice: 4028, image: cap },
+  { id: 5, brand: "CHANEL", name: "The Classic Chanel Flap in Black Lambskin", price: 7125, salePrice: 6403, image: bag },
+  { id: 6, brand: "GUCCI", name: "Gucci Heritage Fedora in Wool Felt", price: 750, salePrice: null, image: bag1 },
+  { id: 7, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: bag1 },
+  { id: 8, brand: "DIOR", name: "Lady Dior Medium in Matte Cannage Leather", price: 5310, salePrice: 4779, image: bag2 },
+  { id: 9, brand: "SAINT LAURENT", name: "Sac de Jour in Structured Leather", price: 2900, salePrice: null, image: cap },
+];
+
+// Scroll function
+export const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 const LuxuryShop = () => {
   const navigate = useNavigate();
@@ -52,14 +57,10 @@ const LuxuryShop = () => {
 
   const getFilterLabelClass = (type, value) => {
     const isSelected = selectedFilters[type].has(value);
-    return `${
-      isSelected ? "text-black font-medium" : "text-gray-500 font-normal"
-    } cursor-pointer`;
+    return `${isSelected ? "text-black font-medium" : "text-gray-500 font-normal"} cursor-pointer`;
   };
 
-
   const categories = ["All","Mini Bags","Handbags","Tote Bags","Shoulder Bags","Crossbody","Clutches"];
-
   const appliedFiltersCount =
     selectedFilters.category.size +
     selectedFilters.condition.size +
@@ -74,7 +75,10 @@ const LuxuryShop = () => {
           {categories.map((category) => (
             <button
               key={category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => {
+                setActiveCategory(category);
+                scrollToTop(); // Scroll to top when changing category
+              }}
               className={`flex-shrink-0 font-medium border px-[14px] py-[8px] rounded-md transition-colors duration-200 ${
                 activeCategory === category
                   ? "bg-black text-white border-black"
@@ -109,18 +113,18 @@ const LuxuryShop = () => {
           </button>
         </div>
 
-      <div className="flex gap-6 relative">
+        <div className="flex gap-6 relative">
           {/* Sidebar */}
           <aside
-      className={`w-64 flex-shrink-0 bg-white border-r border-gray-200 p-4 space-y-6 fixed md:relative md:block top-0 left-0 h-full z-50 overflow-y-auto transition-transform duration-300 ${
-        sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-      }`}
-    >
-      <div className="flex justify-end md:hidden mb-4">
-        <button onClick={() => setSidebarOpen(false)} className="text-gray-500 text-lg">
-          ✕
-        </button>
-      </div>
+            className={`w-64 flex-shrink-0 bg-white border-r border-gray-200 p-4 space-y-6 fixed md:relative md:block top-0 left-0 h-full z-50 overflow-y-auto transition-transform duration-300 ${
+              sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+            }`}
+          >
+            <div className="flex justify-end md:hidden mb-4">
+              <button onClick={() => setSidebarOpen(false)} className="text-gray-500 text-lg">
+                ✕
+              </button>
+            </div>
 
             {/* CATEGORY */}
             <div>
@@ -230,45 +234,46 @@ const LuxuryShop = () => {
             </div>
           </aside>
 
-          {/* Product Grid */}
-      {/* Product Grid */}
-<div className="flex-1">
-  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-4">
-    {products.map(product => (
-      <div 
-        key={product.id} 
-        className="group cursor-pointer"
-        onClick={() => navigate(`/product/${product.id}`)} // Navigate to product detail page
-      >
-        <div className="relative bg-gray-100 mb-3 overflow-hidden">
-          <img src={product.image} alt={product.name} className="w-full aspect-square object-cover"/>
-          <button 
-            onClick={(e) => { 
-              e.stopPropagation(); // Prevent navigating when clicking favorite
-              toggleFavorite(product.id);
-            }} 
-            className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
-          >
-            <Heart size={16} className={favorites[product.id] ? "fill-red-500 stroke-red-500":"stroke-gray-600"}/>
-          </button>
-          <div className="absolute top-3 left-3 bg-black text-white text-xs px-2 py-1 font-medium">SALE</div>
-        </div>
-        <div className="text-xs text-gray-500 mb-1">{product.brand}</div>
-        <h3 className="text-sm font-medium mb-2 leading-tight">{product.name}</h3>
-        <div className="flex items-center gap-2">
-          {product.salePrice ? (
-            <>
-              <span className="text-sm line-through text-gray-400">${product.price.toLocaleString()}</span>
-              <span className="text-sm font-bold">${product.salePrice.toLocaleString()}</span>
-              <span className="bg-black text-white text-xs px-1.5 py-0.5">-10%</span>
-            </>
-          ) : <span className="text-sm font-bold">${product.price.toLocaleString()}</span>}
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
-
+          {/* PRODUCT GRID */}
+          <div className="flex-1">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {products.map(product => (
+                <div 
+                  key={product.id} 
+                  className="group cursor-pointer"
+                  onClick={() => {
+                    scrollToTop(); // Scroll to top on product click
+                    navigate(`/product/${product.id}`);
+                  }}
+                >
+                  <div className="relative bg-gray-100 mb-3 overflow-hidden">
+                    <img src={product.image} alt={product.name} className="w-full aspect-square object-cover"/>
+                    <button 
+                      onClick={(e) => { 
+                        e.stopPropagation(); // Prevent navigating when clicking favorite
+                        toggleFavorite(product.id);
+                      }} 
+                      className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
+                    >
+                      <Heart size={16} className={favorites[product.id] ? "fill-red-500 stroke-red-500":"stroke-gray-600"}/>
+                    </button>
+                    <div className="absolute top-3 left-3 bg-black text-white text-xs px-2 py-1 font-medium">SALE</div>
+                  </div>
+                  <div className="text-xs text-gray-500 mb-1">{product.brand}</div>
+                  <h3 className="text-sm font-medium mb-2 leading-tight">{product.name}</h3>
+                  <div className="flex items-center gap-2">
+                    {product.salePrice ? (
+                      <>
+                        <span className="text-sm line-through text-gray-400">${product.price.toLocaleString()}</span>
+                        <span className="text-sm font-bold">${product.salePrice.toLocaleString()}</span>
+                        <span className="bg-black text-white text-xs px-1.5 py-0.5">-10%</span>
+                      </>
+                    ) : <span className="text-sm font-bold">${product.price.toLocaleString()}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
